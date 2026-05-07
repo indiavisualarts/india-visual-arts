@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5">
+  <title>Artist Profile — India Visual Arts</title>
+  <meta name="description" content="View artist profile and artwork gallery on India Visual Arts.">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:title" content="Artist Profile — India Visual Arts">
+  <meta property="og:description" content="View artist profile and artwork gallery.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=1200&q=80">
+  <meta property="og:url" content="https://indiavisualarts.com/artist.html">
+  <meta property="og:type" content="profile">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23c9a84c'/%3E%3Ctext x='50' y='68' font-size='50' text-anchor='middle' fill='%230a0a0a'%3E🎨%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <div class="navbar-inner">
+        <a href="/" class="navbar-logo" aria-label="India Visual Arts Home">
+          <span class="navbar-logo-icon">🎨</span>
+          India Visual Arts
+        </a>
+        <ul class="navbar-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/explore.html">Explore Artists</a></li>
+          <li><a href="/categories.html">Categories</a></li>
+          <li><a href="/submit.html">Submit Artwork</a></li>
+        </ul>
+        <button class="navbar-menu-btn" aria-label="Toggle menu" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 12h18M3 6h18M3 18h18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="artist-page">
+    <div class="breadcrumb container">
+      <a href="/">Home</a>
+      <span class="sep">/</span>
+      <a href="/explore.html">Artists</a>
+      <span class="sep">/</span>
+      <span id="breadcrumb-name">Artist</span>
+    </div>
+
+    <div id="artist-loading" style="text-align:center;padding:120px 0;">
+      <div style="width:60px;height:60px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto 24px;"></div>
+      <p style="color:var(--text-muted);">Loading artist profile...</p>
+      <style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+    </div>
+
+    <div id="artist-content" style="display:none;">
+      <section class="artist-banner-section" style="position:relative;">
+        <div id="artist-banner" style="height:320px;overflow:hidden;background:var(--bg-surface);"></div>
+        <div class="container" style="position:relative;">
+          <div id="artist-profile-header" style="display:flex;align-items:flex-end;gap:32px;margin-top:-80px;position:relative;z-index:2;flex-wrap:wrap;">
+            <div id="artist-avatar" style="width:160px;height:160px;border-radius:50%;overflow:hidden;border:4px solid var(--accent);background:var(--bg-primary);flex-shrink:0;"></div>
+            <div style="flex:1;padding-bottom:8px;">
+              <h1 id="artist-name" style="font-family:var(--font-display);font-size:2.5rem;font-weight:700;margin-bottom:4px;"></h1>
+              <div style="display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;">
+                <span id="artist-category" style="font-size:0.85rem;color:var(--accent);background:var(--accent-dim);padding:4px 16px;border-radius:100px;font-weight:500;"></span>
+                <span id="artist-city" style="font-size:0.9rem;color:var(--text-muted);">📍 </span>
+              </div>
+            </div>
+            <div id="artist-actions" style="display:flex;gap:12px;padding-bottom:8px;flex-wrap:wrap;"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top:48px;">
+        <div class="container">
+          <div style="display:grid;grid-template-columns:2fr 1fr;gap:48px;align-items:start;">
+            <div>
+              <h2 style="font-family:var(--font-display);font-size:1.5rem;font-weight:700;margin-bottom:16px;">About</h2>
+              <p id="artist-bio" style="color:var(--text-secondary);line-height:1.8;font-size:1.05rem;"></p>
+              <p id="artist-about" style="color:var(--text-secondary);line-height:1.8;margin-top:16px;"></p>
+            </div>
+            <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px;">
+              <h3 style="font-size:1rem;font-weight:600;margin-bottom:16px;">Quick Info</h3>
+              <div id="quick-info" style="display:flex;flex-direction:column;gap:12px;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" style="background:var(--bg-secondary);">
+        <div class="container">
+          <h2 style="font-family:var(--font-display);font-size:2rem;font-weight:700;margin-bottom:40px;">Artwork Gallery</h2>
+          <div id="artist-artworks" class="artwork-grid"></div>
+          <div id="no-artworks" style="display:none;text-align:center;padding:60px 0;color:var(--text-muted);">
+            <p style="font-size:1.2rem;margin-bottom:8px;">No artworks yet</p>
+            <p>This artist hasn't uploaded any artworks</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="contact-section">
+        <div class="container" style="max-width:600px;text-align:center;">
+          <h2 style="font-family:var(--font-display);font-size:2rem;font-weight:700;margin-bottom:8px;">Contact Artist</h2>
+          <p style="color:var(--text-secondary);margin-bottom:32px;">Interested in commissioning or purchasing artwork? Get in touch directly.</p>
+          <div id="contact-buttons" style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;"></div>
+        </div>
+      </section>
+    </div>
+
+    <div id="artist-error" style="display:none;text-align:center;padding:120px 0;">
+      <p style="font-size:3rem;margin-bottom:16px;">🔍</p>
+      <h2 style="font-family:var(--font-display);font-size:2rem;font-weight:700;margin-bottom:8px;">Artist Not Found</h2>
+      <p style="color:var(--text-secondary);margin-bottom:24px;">The artist you're looking for doesn't exist or may have been removed.</p>
+      <a href="/explore.html" class="btn btn-primary">Browse Artists</a>
+    </div>
+  </main>
+
+  <footer class="footer" role="contentinfo"></footer>
+
+  <script src="/js/data.js"></script>
+  <script src="/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const artistId = getUrlParam('id');
+      if (!artistId) {
+        document.getElementById('artist-loading').style.display = 'none';
+        document.getElementById('artist-error').style.display = 'block';
+        return;
+      }
+
+      const artist = getArtist(artistId);
+      if (!artist) {
+        document.getElementById('artist-loading').style.display = 'none';
+        document.getElementById('artist-error').style.display = 'block';
+        return;
+      }
+
+      renderArtistProfile(artist);
+    });
+
+    function renderArtistProfile(artist) {
+      document.title = `${artist.name} — India Visual Arts`;
+
+      document.getElementById('artist-loading').style.display = 'none';
+      document.getElementById('artist-content').style.display = 'block';
+
+      document.getElementById('breadcrumb-name').textContent = artist.name;
+
+      document.getElementById('artist-banner').innerHTML = `<img src="${artist.banner}" alt="" style="width:100%;height:100%;object-fit:cover;">`;
+      document.getElementById('artist-avatar').innerHTML = `<img src="${artist.avatar}" alt="${artist.name}" style="width:100%;height:100%;object-fit:cover;">`;
+      document.getElementById('artist-name').textContent = artist.name;
+      document.getElementById('artist-category').textContent = artist.categoryName;
+      document.getElementById('artist-city').textContent = '📍 ' + artist.city;
+      document.getElementById('artist-bio').textContent = artist.bio;
+      document.getElementById('artist-about').textContent = artist.about;
+
+      const actions = document.getElementById('artist-actions');
+      if (artist.instagram) {
+        actions.innerHTML += `<a href="${artist.instagram}" target="_blank" class="btn btn-outline btn-sm">Instagram</a>`;
+      }
+      if (artist.portfolio) {
+        actions.innerHTML += `<a href="${artist.portfolio}" target="_blank" class="btn btn-outline btn-sm">Portfolio</a>`;
+      }
+
+      const quickInfo = document.getElementById('quick-info');
+      const items = [
+        { label: 'Location', value: artist.city },
+        { label: 'Category', value: artist.categoryName },
+        { label: 'Artworks', value: getArtworksByArtist(artist.id).length + ' pieces' },
+      ];
+      if (artist.portfolio) items.push({ label: 'Portfolio', value: `<a href="${artist.portfolio}" target="_blank" style="color:var(--accent);">Visit Website</a>` });
+      items.push({ label: 'Email', value: `<a href="mailto:${artist.email}" style="color:var(--accent);">${artist.email}</a>` });
+
+      quickInfo.innerHTML = items.map(item => `
+        <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:0.9rem;">
+          <span style="color:var(--text-muted);">${item.label}</span>
+          <span style="color:var(--text-secondary);text-align:right;">${item.value}</span>
+        </div>
+      `).join('');
+
+      const artworks = getArtworksByArtist(artist.id);
+      const artworksContainer = document.getElementById('artist-artworks');
+      const noArtworks = document.getElementById('no-artworks');
+
+      if (artworks.length === 0) {
+        noArtworks.style.display = 'block';
+      } else {
+        artworksContainer.innerHTML = artworks.map(artwork => `
+          <a href="/artwork.html?id=${artwork.id}" class="artwork-card fade-in">
+            <div class="artwork-card-image">
+              <img src="${artwork.image}" alt="${artwork.title}" loading="lazy">
+              <div class="artwork-card-overlay">
+                <span class="price">${formatPrice(artwork.price)}</span>
+              </div>
+            </div>
+            <div class="artwork-card-body">
+              <h3>${artwork.title}</h3>
+              <p class="artist-name">${artwork.medium}</p>
+              <div class="meta">
+                <span class="price">${formatPrice(artwork.price)}</span>
+              </div>
+            </div>
+          </a>
+        `).join('');
+        requestAnimationFrame(() => initScrollAnimations());
+      }
+
+      const contactBtns = document.getElementById('contact-buttons');
+      if (artist.whatsapp) {
+        contactBtns.innerHTML += `<a href="https://wa.me/${artist.whatsapp}?text=Hi%20${artist.name}%2C%20I%20saw%20your%20work%20on%20India%20Visual%20Arts" target="_blank" class="btn btn-whatsapp">WhatsApp</a>`;
+      }
+      contactBtns.innerHTML += `<a href="mailto:${artist.email}" class="btn btn-outline">Send Email</a>`;
+    }
+  </script>
+</body>
+</html>

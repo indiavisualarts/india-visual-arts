@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5">
+  <title>India Visual Arts — Discover Emerging Indian Visual Artists</title>
+  <meta name="description" content="India Visual Arts is a platform for Indian students and emerging artists to showcase and sell visual artwork. Explore paintings, digital art, photography, and more.">
+  <meta name="keywords" content="Indian art, emerging artists, student artists, visual arts, painting, digital art, photography, India">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="India Visual Arts">
+
+  <meta property="og:title" content="India Visual Arts — Discover Emerging Indian Visual Artists">
+  <meta property="og:description" content="Showcase and sell Indian visual art. A platform for Indian students and emerging artists to share their work with the world.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=1200&q=80">
+  <meta property="og:url" content="https://indiavisualarts.com">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="India Visual Arts">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="India Visual Arts — Discover Emerging Indian Visual Artists">
+  <meta name="twitter:description" content="Showcase and sell Indian visual art. A platform for Indian students and emerging artists.">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=1200&q=80">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23c9a84c'/%3E%3Ctext x='50' y='68' font-size='50' text-anchor='middle' fill='%230a0a0a'%3E🎨%3C/text%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23c9a84c'/%3E%3Ctext x='50' y='68' font-size='50' text-anchor='middle' fill='%230a0a0a'%3E🎨%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "India Visual Arts",
+    "url": "https://indiavisualarts.com",
+    "description": "A platform for Indian students and emerging artists to showcase and sell visual artwork.",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://indiavisualarts.com/explore.html?search={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+</head>
+<body>
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <div class="navbar-inner">
+        <a href="/" class="navbar-logo" aria-label="India Visual Arts Home">
+          <span class="navbar-logo-icon">🎨</span>
+          India Visual Arts
+        </a>
+        <ul class="navbar-links">
+          <li><a href="/" class="active">Home</a></li>
+          <li><a href="/explore.html">Explore Artists</a></li>
+          <li><a href="/categories.html">Categories</a></li>
+          <li><a href="/submit.html">Submit Artwork</a></li>
+        </ul>
+        <button class="navbar-menu-btn" aria-label="Toggle menu" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 12h18M3 6h18M3 18h18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" aria-label="Hero">
+      <div class="hero-bg">
+        <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=1600&q=80" alt="" loading="eager">
+      </div>
+      <div class="hero-overlay"></div>
+      <div class="container">
+        <div class="hero-content">
+          <span class="hero-tagline">India Visual Arts</span>
+          <h1 class="hero-title">Showcase and Sell<br>Indian Visual Art</h1>
+          <p class="hero-description">A platform for Indian students and emerging artists to showcase, connect, and sell visual artwork. Discover the next generation of Indian creative talent.</p>
+          <div class="hero-actions">
+            <a href="/explore.html" class="btn btn-primary">Explore Artists
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="/submit.html" class="btn btn-outline">Submit Artwork
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="featured-artists-title">
+      <div class="container">
+        <h2 id="featured-artists-title" class="section-title fade-in">Featured Artists</h2>
+        <p class="section-subtitle fade-in fade-in-delay-1">Meet India's most promising emerging visual artists</p>
+        <div id="featured-artists" class="artist-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="featured-works-title" style="background:var(--bg-secondary);">
+      <div class="container">
+        <h2 id="featured-works-title" class="section-title fade-in">Featured Artworks</h2>
+        <p class="section-subtitle fade-in fade-in-delay-1">Curated selections from talented artists across India</p>
+        <div id="featured-works" class="artwork-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="categories-title">
+      <div class="container">
+        <h2 id="categories-title" class="section-title fade-in">Explore Categories</h2>
+        <p class="section-subtitle fade-in fade-in-delay-1">Discover art across different mediums and styles</p>
+        <div id="categories-grid" class="category-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="aotw-title">
+      <div class="container">
+        <div id="artist-of-week" class="aotw-section fade-in"></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="newsletter-title" style="background:var(--bg-secondary);text-align:center;">
+      <div class="container" style="max-width:600px;">
+        <h2 id="newsletter-title" class="section-title fade-in" style="font-size:1.8rem;">Stay Inspired</h2>
+        <p class="section-subtitle fade-in fade-in-delay-1">Get weekly updates on new artists and artwork from across India</p>
+        <form id="newsletter-form" class="fade-in fade-in-delay-2" style="display:flex;gap:12px;max-width:480px;margin:0 auto;" onsubmit="event.preventDefault();showToast('Thank you for subscribing!','success');this.reset();">
+          <input type="email" placeholder="Enter your email" required style="flex:1;padding:14px 18px;background:var(--bg-card);border:1px solid var(--border);border-radius:100px;color:var(--text-primary);font-size:0.95rem;outline:none;">
+          <button type="submit" class="btn btn-primary" style="white-space:nowrap;">Subscribe</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo"></footer>
+
+  <script src="/js/data.js"></script>
+  <script src="/js/main.js"></script>
+  <script>
+    function renderHomepage() {
+      const featuredArtists = document.getElementById('featured-artists');
+      if (featuredArtists) {
+        featuredArtists.innerHTML = getFeaturedArtists().map(artist => `
+          <a href="/artist.html?id=${artist.id}" class="artist-card fade-in">
+            <div class="artist-card-banner">
+              <img src="${artist.banner}" alt="" loading="lazy">
+            </div>
+            <div class="artist-card-body">
+              <div class="artist-card-avatar">
+                <img src="${artist.avatar}" alt="${artist.name}" loading="lazy">
+              </div>
+              <h3>${artist.name}</h3>
+              <span class="category-badge">${artist.categoryName}</span>
+              <p class="city">${artist.city}</p>
+              <p class="bio">${artist.bio}</p>
+              <div class="artist-card-actions">
+                <span class="btn btn-outline btn-sm">View Profile</span>
+              </div>
+            </div>
+          </a>
+        `).join('');
+      }
+
+      const featuredWorks = document.getElementById('featured-works');
+      if (featuredWorks) {
+        featuredWorks.innerHTML = getFeaturedArtworks().map(artwork => {
+          const artist = getArtist(artwork.artistId);
+          return `
+            <a href="/artwork.html?id=${artwork.id}" class="artwork-card fade-in fade-in-delay-1">
+              <div class="artwork-card-image">
+                <img src="${artwork.image}" alt="${artwork.title}" loading="lazy">
+                <div class="artwork-card-overlay">
+                  <span class="price">${formatPrice(artwork.price)}</span>
+                </div>
+              </div>
+              <div class="artwork-card-body">
+                <h3>${artwork.title}</h3>
+                <p class="artist-name">${artist ? artist.name : ''}</p>
+                <div class="meta">
+                  <span class="price">${formatPrice(artwork.price)}</span>
+                </div>
+              </div>
+            </a>
+          `;
+        }).join('');
+      }
+
+      const categoriesGrid = document.getElementById('categories-grid');
+      if (categoriesGrid) {
+        categoriesGrid.innerHTML = CATEGORIES.map(cat => `
+          <a href="/categories.html?category=${cat.id}" class="category-card fade-in">
+            <span class="icon">${cat.icon}</span>
+            <h3>${cat.name}</h3>
+            <p>${cat.description}</p>
+          </a>
+        `).join('');
+      }
+
+      const aotw = document.getElementById('artist-of-week');
+      if (aotw) {
+        const artist = getArtistOfWeek();
+        if (artist) {
+          aotw.innerHTML = `
+            <div class="aotw-content">
+              <div class="aotw-image">
+                <img src="${artist.banner}" alt="${artist.name}" loading="lazy">
+                <span class="aotw-badge">Artist of the Week</span>
+              </div>
+              <div class="aotw-info">
+                <span class="label">Featured Artist</span>
+                <h2>${artist.name}</h2>
+                <p class="city">${artist.city} · ${artist.categoryName}</p>
+                <p class="bio">${artist.bio}</p>
+                <div class="actions">
+                  <a href="/artist.html?id=${artist.id}" class="btn btn-primary">View Profile</a>
+                  <a href="${artist.instagram}" target="_blank" class="btn btn-outline">Instagram</a>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      }
+    }
+
+    renderHomepage();
+  </script>
+</body>
+</html>

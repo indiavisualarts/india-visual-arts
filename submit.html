@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5">
+  <title>Submit Artwork — India Visual Arts</title>
+  <meta name="description" content="Submit your artwork to India Visual Arts. Emerging Indian artists can showcase and sell their work on our platform.">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:title" content="Submit Artwork — India Visual Arts">
+  <meta property="og:description" content="Submit your artwork to India Visual Arts and reach a wider audience.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=1200&q=80">
+  <meta property="og:url" content="https://indiavisualarts.com/submit.html">
+  <meta property="og:type" content="website">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23c9a84c'/%3E%3Ctext x='50' y='68' font-size='50' text-anchor='middle' fill='%230a0a0a'%3E🎨%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <div class="navbar-inner">
+        <a href="/" class="navbar-logo" aria-label="India Visual Arts Home">
+          <span class="navbar-logo-icon">🎨</span>
+          India Visual Arts
+        </a>
+        <ul class="navbar-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/explore.html">Explore Artists</a></li>
+          <li><a href="/categories.html">Categories</a></li>
+          <li><a href="/submit.html" class="active">Submit Artwork</a></li>
+        </ul>
+        <button class="navbar-menu-btn" aria-label="Toggle menu" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 12h18M3 6h18M3 18h18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <h1 class="fade-in">Submit Your Artwork</h1>
+        <p class="fade-in fade-in-delay-1">Share your art with India's growing creative community</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;">
+      <div class="container" style="max-width:720px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:48px;">
+          <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;text-align:center;">
+            <span style="font-size:2rem;display:block;margin-bottom:8px;">🎨</span>
+            <h3 style="font-size:1rem;font-weight:600;margin-bottom:4px;">Get Discovered</h3>
+            <p style="font-size:0.85rem;color:var(--text-secondary);">Reach art lovers and collectors across India</p>
+          </div>
+          <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;text-align:center;">
+            <span style="font-size:2rem;display:block;margin-bottom:8px;">💰</span>
+            <h3 style="font-size:1rem;font-weight:600;margin-bottom:4px;">Sell Your Work</h3>
+            <p style="font-size:0.85rem;color:var(--text-secondary);">Set your own prices and connect with buyers directly</p>
+          </div>
+        </div>
+
+        <form id="submit-form" class="fade-in" style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-xl);padding:48px;"
+          action="https://formspree.io/f/your-form-id"
+          method="POST"
+          enctype="multipart/form-data"
+          onsubmit="handleSubmit(event)">
+
+          <h2 style="font-family:var(--font-display);font-size:1.5rem;font-weight:700;margin-bottom:32px;">Artist Information</h2>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+            <div class="form-group">
+              <label class="form-label" for="artist-name">Full Name *</label>
+              <input class="form-input" type="text" id="artist-name" name="name" required placeholder="e.g. Priya Sharma">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="artist-email">Email Address *</label>
+              <input class="form-input" type="email" id="artist-email" name="email" required placeholder="you@example.com">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="artist-instagram">Instagram Handle</label>
+              <input class="form-input" type="text" id="artist-instagram" name="instagram" placeholder="@yourhandle">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="artist-city">City *</label>
+              <input class="form-input" type="text" id="artist-city" name="city" required placeholder="e.g. Mumbai, Delhi">
+            </div>
+          </div>
+
+          <h2 style="font-family:var(--font-display);font-size:1.5rem;font-weight:700;margin:32px 0;">Artwork Details</h2>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+            <div class="form-group" style="grid-column:1/-1;">
+              <label class="form-label" for="artwork-title">Artwork Title *</label>
+              <input class="form-input" type="text" id="artwork-title" name="title" required placeholder="e.g. Neon Dreams">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="artwork-category">Category *</label>
+              <select class="form-select" id="artwork-category" name="category" required>
+                <option value="">Select a category</option>
+                <option value="painting">Painting</option>
+                <option value="digital-art">Digital Art</option>
+                <option value="illustration">Illustration</option>
+                <option value="photography">Photography</option>
+                <option value="sculpture">Sculpture</option>
+                <option value="film-animation">Film & Animation</option>
+                <option value="graphic-design">Graphic Design</option>
+                <option value="traditional-indian-art">Traditional Indian Art</option>
+                <option value="ai-art">AI Art</option>
+                <option value="student-projects">Student Projects</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="artwork-medium">Medium</label>
+              <input class="form-input" type="text" id="artwork-medium" name="medium" placeholder="e.g. Oil on Canvas">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="artwork-dimensions">Dimensions</label>
+              <input class="form-input" type="text" id="artwork-dimensions" name="dimensions" placeholder="e.g. 48 x 60 inches">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="artwork-price">Price (₹) *</label>
+              <input class="form-input" type="number" id="artwork-price" name="price" required placeholder="e.g. 15000" min="0">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="artwork-description">Description *</label>
+            <textarea class="form-textarea" id="artwork-description" name="description" required placeholder="Tell us about your artwork — inspiration, techniques, story behind the piece..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="artwork-image">Upload Artwork Image *</label>
+            <div class="form-file" id="file-dropzone" onclick="document.getElementById('artwork-image').click()">
+              <span style="font-size:2.5rem;display:block;margin-bottom:12px;">📤</span>
+              <p style="font-weight:500;margin-bottom:4px;">Click to upload artwork image</p>
+              <p style="font-size:0.8rem;color:var(--text-muted);">PNG, JPG or WebP · Max 10MB</p>
+            </div>
+            <input type="file" id="artwork-image" name="image" accept="image/png,image/jpeg,image/webp" required style="display:none;" onchange="previewFile(event)">
+            <div id="file-preview" style="display:none;margin-top:16px;border-radius:var(--radius);overflow:hidden;max-width:300px;"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="portfolio-link">Portfolio Link</label>
+            <input class="form-input" type="url" id="portfolio-link" name="portfolio" placeholder="https://yourportfolio.com">
+          </div>
+
+          <div style="margin-top:32px;padding-top:32px;border-top:1px solid var(--border);">
+            <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:16px;">
+              By submitting, you agree to our terms and confirm that this is your original artwork.
+            </p>
+            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:16px;">
+              Submit Artwork
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo"></footer>
+
+  <script src="/js/data.js"></script>
+  <script src="/js/main.js"></script>
+  <script>
+    function previewFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const preview = document.getElementById('file-preview');
+        preview.style.display = 'block';
+        preview.innerHTML = `<img src="${e.target.result}" alt="Preview" style="width:100%;height:auto;border-radius:var(--radius);">`;
+        document.getElementById('file-dropzone').querySelector('p:first-of-type').textContent = '✓ ' + file.name;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleSubmit(event) {
+      event.preventDefault();
+
+      const form = event.target;
+      const formData = new FormData(form);
+
+      fetch(form.action, {
+        method: 'POST',
+        body: formData,
+        headers: { 'Accept': 'application/json' }
+      }).then(response => {
+        if (response.ok) {
+          showToast('Artwork submitted successfully! We\'ll review it shortly.', 'success');
+          form.reset();
+          document.getElementById('file-preview').style.display = 'none';
+          document.getElementById('file-dropzone').querySelector('p:first-of-type').textContent = 'Click to upload artwork image';
+        } else {
+          showToast('Something went wrong. Please try again.', 'error');
+        }
+      }).catch(() => {
+        showToast('Check your connection and try again.', 'error');
+      });
+
+      return false;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5">
+  <title>Explore Artists — India Visual Arts</title>
+  <meta name="description" content="Browse emerging Indian visual artists. Discover talented painters, digital artists, photographers, illustrators, and more from across India.">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:title" content="Explore Artists — India Visual Arts">
+  <meta property="og:description" content="Browse emerging Indian visual artists across all categories.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=1200&q=80">
+  <meta property="og:url" content="https://indiavisualarts.com/explore.html">
+  <meta property="og:type" content="website">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Explore Artists — India Visual Arts">
+  <meta name="twitter:description" content="Browse emerging Indian visual artists across all categories.">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23c9a84c'/%3E%3Ctext x='50' y='68' font-size='50' text-anchor='middle' fill='%230a0a0a'%3E🎨%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <div class="navbar-inner">
+        <a href="/" class="navbar-logo" aria-label="India Visual Arts Home">
+          <span class="navbar-logo-icon">🎨</span>
+          India Visual Arts
+        </a>
+        <ul class="navbar-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/explore.html" class="active">Explore Artists</a></li>
+          <li><a href="/categories.html">Categories</a></li>
+          <li><a href="/submit.html">Submit Artwork</a></li>
+        </ul>
+        <button class="navbar-menu-btn" aria-label="Toggle menu" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 12h18M3 6h18M3 18h18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <h1 class="fade-in">Explore Artists</h1>
+        <p class="fade-in fade-in-delay-1">Discover talented emerging visual artists from across India</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="search-bar fade-in">
+          <span class="icon">🔍</span>
+          <input type="text" id="artist-search" placeholder="Search artists by name, city, or style..." oninput="filterArtists()">
+        </div>
+
+        <div class="filter-tags fade-in fade-in-delay-1" id="category-filters">
+          <button class="filter-tag active" data-category="all" onclick="setFilter('all')">All Artists</button>
+        </div>
+
+        <div id="artists-container" class="artist-grid"></div>
+        <div id="no-results" style="display:none;text-align:center;padding:80px 0;color:var(--text-muted);">
+          <p style="font-size:1.5rem;margin-bottom:12px;">No artists found</p>
+          <p>Try adjusting your search or filter</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo"></footer>
+
+  <script src="/js/data.js"></script>
+  <script src="/js/main.js"></script>
+  <script>
+    let currentFilter = 'all';
+
+    function initFilters() {
+      const container = document.getElementById('category-filters');
+      CATEGORIES.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.className = 'filter-tag';
+        btn.dataset.category = cat.id;
+        btn.textContent = cat.icon + ' ' + cat.name;
+        btn.onclick = () => setFilter(cat.id);
+        container.appendChild(btn);
+      });
+    }
+
+    function setFilter(category) {
+      currentFilter = category;
+      document.querySelectorAll('.filter-tag').forEach(tag => {
+        tag.classList.toggle('active', tag.dataset.category === category);
+      });
+      filterArtists();
+    }
+
+    function filterArtists() {
+      const search = (document.getElementById('artist-search').value || '').toLowerCase().trim();
+      let filtered = ARTISTS;
+
+      if (currentFilter !== 'all') {
+        filtered = filtered.filter(a => a.category === currentFilter);
+      }
+
+      if (search) {
+        filtered = filtered.filter(a =>
+          a.name.toLowerCase().includes(search) ||
+          a.city.toLowerCase().includes(search) ||
+          a.categoryName.toLowerCase().includes(search) ||
+          a.bio.toLowerCase().includes(search)
+        );
+      }
+
+      const container = document.getElementById('artists-container');
+      const noResults = document.getElementById('no-results');
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        noResults.style.display = 'block';
+        return;
+      }
+
+      noResults.style.display = 'none';
+      container.innerHTML = filtered.map(artist => `
+        <a href="/artist.html?id=${artist.id}" class="artist-card fade-in">
+          <div class="artist-card-banner">
+            <img src="${artist.banner}" alt="" loading="lazy">
+          </div>
+          <div class="artist-card-body">
+            <div class="artist-card-avatar">
+              <img src="${artist.avatar}" alt="${artist.name}" loading="lazy">
+            </div>
+            <h3>${artist.name}</h3>
+            <span class="category-badge">${artist.categoryName}</span>
+            <p class="city">${artist.city}</p>
+            <p class="bio">${artist.bio}</p>
+            <div class="artist-card-actions">
+              <span class="btn btn-outline btn-sm">View Profile</span>
+              ${artist.instagram ? `<a href="${artist.instagram}" target="_blank" class="btn btn-ghost btn-sm" onclick="event.stopPropagation()">Instagram</a>` : ''}
+            </div>
+          </div>
+        </a>
+      `).join('');
+
+      requestAnimationFrame(() => initScrollAnimations());
+    }
+
+    initFilters();
+    filterArtists();
+  </script>
+</body>
+</html>

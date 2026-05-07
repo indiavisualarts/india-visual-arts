@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5">
+  <title>Artwork — India Visual Arts</title>
+  <meta name="description" content="View artwork details on India Visual Arts.">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:title" content="Artwork — India Visual Arts">
+  <meta property="og:description" content="View artwork details and pricing.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=1200&q=80">
+  <meta property="og:url" content="https://indiavisualarts.com/artwork.html">
+  <meta property="og:type" content="website">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23c9a84c'/%3E%3Ctext x='50' y='68' font-size='50' text-anchor='middle' fill='%230a0a0a'%3E🎨%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <div class="navbar-inner">
+        <a href="/" class="navbar-logo" aria-label="India Visual Arts Home">
+          <span class="navbar-logo-icon">🎨</span>
+          India Visual Arts
+        </a>
+        <ul class="navbar-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/explore.html">Explore Artists</a></li>
+          <li><a href="/categories.html">Categories</a></li>
+          <li><a href="/submit.html">Submit Artwork</a></li>
+        </ul>
+        <button class="navbar-menu-btn" aria-label="Toggle menu" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 12h18M3 6h18M3 18h18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="artwork-page">
+    <div class="breadcrumb container">
+      <a href="/">Home</a>
+      <span class="sep">/</span>
+      <a href="/explore.html">Artworks</a>
+      <span class="sep">/</span>
+      <span id="breadcrumb-title">Artwork</span>
+    </div>
+
+    <div id="artwork-loading" style="text-align:center;padding:120px 0;">
+      <div style="width:60px;height:60px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto 24px;"></div>
+      <p style="color:var(--text-muted);">Loading artwork...</p>
+      <style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+    </div>
+
+    <div id="artwork-content" style="display:none;">
+      <section class="section" style="padding-top:0;">
+        <div class="container">
+          <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:start;">
+            <div>
+              <div id="artwork-image-container" style="border-radius:var(--radius-xl);overflow:hidden;background:var(--bg-card);border:1px solid var(--border);"></div>
+            </div>
+            <div style="position:sticky;top:96px;">
+              <span id="artwork-category" style="font-size:0.8rem;color:var(--accent);background:var(--accent-dim);padding:4px 14px;border-radius:100px;font-weight:500;display:inline-block;margin-bottom:16px;"></span>
+              <h1 id="artwork-title" style="font-family:var(--font-display);font-size:2.5rem;font-weight:700;margin-bottom:8px;line-height:1.2;"></h1>
+              <a id="artwork-artist" href="#" style="font-size:1.1rem;color:var(--text-secondary);display:inline-block;margin-bottom:24px;transition:var(--transition);"></a>
+
+              <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px;margin-bottom:24px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+                  <span style="color:var(--text-muted);font-size:0.9rem;">Price</span>
+                  <span id="artwork-price" style="font-size:2rem;font-weight:700;color:var(--accent);"></span>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                  <div>
+                    <span style="font-size:0.8rem;color:var(--text-muted);display:block;margin-bottom:4px;">Medium</span>
+                    <span id="artwork-medium" style="font-size:0.95rem;font-weight:500;"></span>
+                  </div>
+                  <div>
+                    <span style="font-size:0.8rem;color:var(--text-muted);display:block;margin-bottom:4px;">Dimensions</span>
+                    <span id="artwork-dimensions" style="font-size:0.95rem;font-weight:500;"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div id="artwork-contact" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px;"></div>
+
+              <h2 style="font-size:1.1rem;font-weight:600;margin-bottom:12px;">Description</h2>
+              <p id="artwork-description" style="color:var(--text-secondary);line-height:1.8;font-size:1rem;"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" style="background:var(--bg-secondary);">
+        <div class="container">
+          <h2 style="font-family:var(--font-display);font-size:2rem;font-weight:700;margin-bottom:8px;">Similar Artworks</h2>
+          <p style="color:var(--text-secondary);margin-bottom:40px;">More artwork in the same category</p>
+          <div id="similar-artworks" class="artwork-grid"></div>
+        </div>
+      </section>
+    </div>
+
+    <div id="artwork-error" style="display:none;text-align:center;padding:120px 0;">
+      <p style="font-size:3rem;margin-bottom:16px;">🔍</p>
+      <h2 style="font-family:var(--font-display);font-size:2rem;font-weight:700;margin-bottom:8px;">Artwork Not Found</h2>
+      <p style="color:var(--text-secondary);margin-bottom:24px;">The artwork you're looking for doesn't exist or may have been removed.</p>
+      <a href="/explore.html" class="btn btn-primary">Browse Artworks</a>
+    </div>
+  </main>
+
+  <footer class="footer" role="contentinfo"></footer>
+
+  <script src="/js/data.js"></script>
+  <script src="/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const artworkId = getUrlParam('id');
+      if (!artworkId) {
+        document.getElementById('artwork-loading').style.display = 'none';
+        document.getElementById('artwork-error').style.display = 'block';
+        return;
+      }
+
+      const artwork = getArtwork(artworkId);
+      if (!artwork) {
+        document.getElementById('artwork-loading').style.display = 'none';
+        document.getElementById('artwork-error').style.display = 'block';
+        return;
+      }
+
+      renderArtworkDetail(artwork);
+    });
+
+    function renderArtworkDetail(artwork) {
+      const artist = getArtist(artwork.artistId);
+      document.title = `${artwork.title} — ${artist ? artist.name : ''} — India Visual Arts`;
+
+      document.getElementById('artwork-loading').style.display = 'none';
+      document.getElementById('artwork-content').style.display = 'block';
+
+      document.getElementById('breadcrumb-title').textContent = artwork.title;
+
+      document.getElementById('artwork-image-container').innerHTML = `
+        <img src="${artwork.image}" alt="${artwork.title}" style="width:100%;height:auto;display:block;" loading="eager">
+      `;
+
+      document.getElementById('artwork-category').textContent = artwork.category ? (CATEGORIES.find(c => c.id === artwork.category) || {}).name || '' : '';
+      document.getElementById('artwork-title').textContent = artwork.title;
+
+      if (artist) {
+        const artistLink = document.getElementById('artwork-artist');
+        artistLink.textContent = 'by ' + artist.name;
+        artistLink.href = '/artist.html?id=' + artist.id;
+      }
+
+      document.getElementById('artwork-price').textContent = formatPrice(artwork.price);
+      document.getElementById('artwork-medium').textContent = artwork.medium;
+      document.getElementById('artwork-dimensions').textContent = artwork.dimensions;
+      document.getElementById('artwork-description').textContent = artwork.description;
+
+      const contactDiv = document.getElementById('artwork-contact');
+      if (artist) {
+        if (artist.whatsapp) {
+          contactDiv.innerHTML += `<a href="https://wa.me/${artist.whatsapp}?text=Hi%20${artist.name}%2C%20I'm%20interested%20in%20%22${artwork.title}%22%20on%20India%20Visual%20Arts" target="_blank" class="btn btn-whatsapp">Contact via WhatsApp</a>`;
+        }
+        contactDiv.innerHTML += `<a href="mailto:${artist.email}?subject=Interest%20in%20${encodeURIComponent(artwork.title)}" class="btn btn-outline">Send Email</a>`;
+      }
+
+      const similar = getSimilarArtworks(artwork.id, 4);
+      const similarContainer = document.getElementById('similar-artworks');
+      if (similar.length > 0) {
+        similarContainer.innerHTML = similar.map(a => {
+          const art = getArtist(a.artistId);
+          return `
+            <a href="/artwork.html?id=${a.id}" class="artwork-card fade-in">
+              <div class="artwork-card-image">
+                <img src="${a.image}" alt="${a.title}" loading="lazy">
+                <div class="artwork-card-overlay">
+                  <span class="price">${formatPrice(a.price)}</span>
+                </div>
+              </div>
+              <div class="artwork-card-body">
+                <h3>${a.title}</h3>
+                <p class="artist-name">${art ? art.name : ''}</p>
+                <div class="meta">
+                  <span class="price">${formatPrice(a.price)}</span>
+                </div>
+              </div>
+            </a>
+          `;
+        }).join('');
+        requestAnimationFrame(() => initScrollAnimations());
+      }
+    }
+  </script>
+</body>
+</html>
